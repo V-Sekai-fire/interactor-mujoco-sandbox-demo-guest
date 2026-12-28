@@ -19,7 +19,7 @@ To rebuild the guest, configure `guest/` with CMake, using `third_party/riscv64-
 
 Two things are built from this repository, and neither is committed.
 
-    elixir tools/build_guest.exs --llvm-bin <clang 23.1.1 bin> --sandbox-api <contract-guest-runtime>/vendor/sandbox-api --out mujoco.human.double.elf
+    elixir tools/build_guest.exs --llvm-bin <clang 23.1.1 bin> --sandbox-api <contract-runtime-guest>/vendor/sandbox-api --out mujoco.human.double.elf
     elixir tools/build_cnode.exs --libriscv <godot-sandbox fork>/ext/libriscv --out build-cnode
 
 `build_guest.exs` makes the double-precision guest with the MS-Human-700 model. It needs clang, lld and llvm-ar 23.1.1 or newer, because `libmujoco.a` holds LLVM 23 bitcode; an older clang fails to link it. `tools/toolchain/pixi.toml` pins that toolchain. A run from a clean directory gave a guest with the same sha256 as the one that was tested.

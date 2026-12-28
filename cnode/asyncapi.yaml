@@ -5,7 +5,7 @@ info:
   description: >
     An Erlang C node (erl_interface) that runs the double-precision MuJoCo guest ELF with the MS-Human-700 model in libriscv, without
     Godot, and answers requests from Elixir. It follows the message shape agreed for all the Erlang C nodes (fire-21's
-    interactor-guest-cnode, docs/message-shape.md): a request is the tuple {Command, Ref, Arg} and the reply goes to the sender's pid
+    interactor-cnode-guest, docs/message-shape.md): a request is the tuple {Command, Ref, Arg} and the reply goes to the sender's pid
     as {Ref, {ok, Term}} or {Ref, {error, Reason}}, with every error reason a binary. The node loads the model, which takes several
     seconds, before it publishes with epmd, so a node that answers is ready. It serves one connection at a time and one request at a
     time. Binaries carry little-endian float64 numbers. The server protocol is named erlang-distribution, as in

@@ -4,7 +4,7 @@ project(mjguest CXX C)
 get_filename_component(DEMO_ROOT "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
 set(MJ "${DEMO_ROOT}/third_party/riscv64-mujoco")
 
-# The guest API comes from the manifest's contract-guest-runtime when it is checked out beside this
+# The guest API comes from the manifest's contract-runtime-guest when it is checked out beside this
 # repository, so the guest carries its .sandbox_variant size; the vendored copy is the fallback.
 set(_runtime_api "${DEMO_ROOT}/../../2-contract/guest-runtime/vendor/sandbox-api")
 if(EXISTS "${_runtime_api}/docker/api/api.cpp")
@@ -15,7 +15,7 @@ endif()
 if(DOUBLE_PRECISION)
 	file(STRINGS "${SANDBOX_API}/cmake/CMakeLists.txt" _api_double REGEX "sandbox_api PUBLIC DOUBLE_PRECISION_REAL_T")
 	if(NOT _api_double)
-		message(FATAL_ERROR "DOUBLE_PRECISION needs the guest API of contract-guest-runtime; ${SANDBOX_API} builds single precision only")
+		message(FATAL_ERROR "DOUBLE_PRECISION needs the guest API of contract-runtime-guest; ${SANDBOX_API} builds single precision only")
 	endif()
 endif()
 set(DOWNLOAD_RUNTIME_API OFF CACHE BOOL "" FORCE)
