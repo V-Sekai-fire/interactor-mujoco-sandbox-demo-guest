@@ -139,7 +139,7 @@ jobs:
           set -e
           URL="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_win64.exe.zip"
           curl -fL "$URL" -o godot.zip
-          unzip -o godot.zip
+          7z x -y godot.zip  # the windows image has no unzip
           mv Godot_v${GODOT_VERSION}_win64.exe godot.exe
 
       - name: Get Godot (macOS)
