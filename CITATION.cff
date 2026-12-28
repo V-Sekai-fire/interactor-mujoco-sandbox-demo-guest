@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "interactor-mujoco-sandbox-demo-guest"
+abstract: "A physics library built as a RISC-V guest program that an engine project loads into a sandbox and steps from script."
+type: software
+authors:
+  - family-names: "Lee"
+    given-names: "K. S. Ernest (iFire)"
+license: MIT
+repository-code: "https://github.com/V-Sekai-fire/interactor-mujoco-sandbox-demo-guest"

@@ -57,6 +57,10 @@ Three refs are split branches of their repository rather than the repository its
 
 `third_party/sandbox-api` carries three changes of this repository's own on top of its subtree: the `.sandbox_variant` marker, the fork's syscall ids, and the dropped packed-array calls. A pull merges them rather than replacing them. That copy is behind the fork's `main`; moving it forward is a change of its own, because it rebuilds the committed guest programs. `project/addons/godot_sandbox` likewise carries what the release ships and the source directory does not hold: the built libraries, the compiler ELF, the licence files, the `.uid` sidecars, and the `linux.arm64` and macOS entries in `bin/godot-riscv.gdextension`.
 
+## Status
+
+The `fp-determinism` workflow compares digests across machines, and `crossings` tests the crossing queries. The `release` workflow runs on a tag.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE). Vendored projects under `third_party/` carry their own licences.
