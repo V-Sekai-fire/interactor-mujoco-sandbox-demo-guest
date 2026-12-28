@@ -20,7 +20,7 @@ State on 2026-11-25. Main holds the raw entry points, the Erlang node, its Async
 
 ## Check it
 
-    elixir tools/build_guest.exs --llvm-bin <clang 23.1.1 bin> --sandbox-api <contract-guest-runtime>/vendor/sandbox-api --out mujoco.human.double.elf
+    elixir tools/build_guest.exs --llvm-bin <clang 23.1.1 bin> --sandbox-api <contract-runtime-guest>/vendor/sandbox-api --out mujoco.human.double.elf
     elixir tools/build_cnode.exs --libriscv <godot-sandbox fork>/ext/libriscv --out build-cnode
     build-cnode/host_probe mujoco.human.double.elf <fixture prefix>
     elixir cnode/shape_check.exs --node build-cnode/mujoco_cnode --elf mujoco.human.double.elf --walk <fixture prefix>
@@ -29,7 +29,7 @@ State on 2026-11-25. Main holds the raw entry points, the Erlang node, its Async
 ## Machine-specific
 
 - The toolchain was a pixi environment with clang, clangxx, lld and llvm-tools 23.1.1 (`tools/toolchain/pixi.toml`), because `libmujoco.a` holds LLVM 23 bitcode; clang 21 fails to link it.
-- libriscv came from the godot-sandbox fork (V-Sekai-fire/godot-sandbox, commit 9fadcba, `ext/libriscv`), built with `RISCV_SYSCALLS_MAX=600`; the double guest needs contract-guest-runtime's `vendor/sandbox-api`.
+- libriscv came from the godot-sandbox fork (V-Sekai-fire/godot-sandbox, commit 9fadcba, `ext/libriscv`), built with `RISCV_SYSCALLS_MAX=600`; the double guest needs contract-runtime-guest's `vendor/sandbox-api`.
 - erl_interface 5.8.2 for Linux came from the pixi Elixir environment; for Windows, from `otp_win64_29.1.2.zip` (github.com/erlang/otp, tag OTP-29.1.2). llvm-mingw was release 20261117 with the UCRT runtime, running on Linux and cross-compiling.
 - `epmd` must be running for the node to publish. The cookie is the `MUJOCO_COOKIE` environment variable.
 - GitHub tokens come from `bao-mint-github --owner V-Sekai-fire --token-only`, with the header scoped to the organisation's URL; it sometimes answers HTTP 500, so retry.

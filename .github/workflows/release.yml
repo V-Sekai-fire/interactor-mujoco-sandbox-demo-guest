@@ -14,8 +14,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          repository: V-Sekai-fire/contract-guest-runtime
-          path: contract-guest-runtime
+          repository: V-Sekai-fire/contract-runtime-guest
+          path: contract-runtime-guest
       - name: Get libriscv from the godot-sandbox fork
         run: git clone --recursive --depth 1 https://github.com/V-Sekai-fire/godot-sandbox godot-sandbox
       - uses: prefix-dev/setup-pixi@v0.8.1
@@ -26,7 +26,7 @@ jobs:
           mkdir -p dist
           pixi run --manifest-path tools/toolchain/pixi.toml bash -c '
             set -e
-            elixir tools/build_guest.exs --llvm-bin "$CONDA_PREFIX/bin" --sandbox-api contract-guest-runtime/vendor/sandbox-api --out dist/mujoco.human.double.elf
+            elixir tools/build_guest.exs --llvm-bin "$CONDA_PREFIX/bin" --sandbox-api contract-runtime-guest/vendor/sandbox-api --out dist/mujoco.human.double.elf
             elixir tools/build_cnode.exs --libriscv godot-sandbox/ext/libriscv --out build-cnode
             cp build-cnode/mujoco_cnode dist/mujoco_cnode-linux-x86_64
           '
