@@ -8,6 +8,12 @@ The host owns the tick: every step happens because the script asked for one, so 
 
 ## Build and run
 
+```sh
+tools/build.sh --out build
+```
+
+This writes the ELF with a list of the commits it was built against and the licences of what is linked into it. It finds `contract-runtime-guest` and `repository-riscv64-sysroot` through `GUEST_RUNTIME_ROOT` and `RISCV64_SYSROOT`, or under `WEFT_ROOT`, the goal manifest's workspace. `LLVM_BIN` names the bin folder of clang 23.1.1 or newer; `tools/toolchain/pixi.toml` has one.
+
     godot --path project --import
     godot --path project
 
